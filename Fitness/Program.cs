@@ -21,7 +21,8 @@ Console.WriteLine("Sending test request to Deepseek API...");
 var userMessage = new UserChatMessage("Hello, write a short greeting in Russian.");
 var response = await chatClient.CompleteChatAsync(
     messages: [userMessage],
-    cancellationToken: default);
+    cancellationToken: default
+);
 
 if (response.Value.FinishReason == ChatFinishReason.Stop) {
     Console.WriteLine($"Response: {response.Value.Content[0].Text}");
