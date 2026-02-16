@@ -76,6 +76,12 @@ dotnet_diagnostic.SA1518.severity = none  # Code should not contain blank lines 
 dotnet_diagnostic.IDE0011.severity = error  # Add braces
 dotnet_diagnostic.IDE0055.severity = error  # Fix formatting
 
+# Disable specific rules for this project
+dotnet_diagnostic.IDE0008.severity = none  # Use var preference
+dotnet_diagnostic.SA1633.severity = none  # File header
+dotnet_diagnostic.CA2007.severity = none  # ConfigureAwait
+dotnet_diagnostic.CA1303.severity = none  # Localize strings
+
 #### File Organization ####
 
 # Use UTF-8 with BOM for C# files
