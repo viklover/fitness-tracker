@@ -2,9 +2,9 @@
 using OpenAI;
 using OpenAI.Chat;
 
-string? apiKey = Environment.GetEnvironmentVariable("DEEPSEEK_API_KEY");
-if (string.IsNullOrEmpty(apiKey)) {
-    Console.WriteLine("Error: DEEPSEEK_API_KEY environment variable is not set.");
+var apiKey = Environment.GetEnvironmentVariable("DEEPSEEK_API_KEY");
+if (apiKey == null) {
+    await Console.Out.WriteLineAsync("Error: DEEPSEEK_API_KEY environment variable is not set.");
     return;
 }
 
@@ -16,7 +16,7 @@ var clientOptions = new OpenAIClientOptions {
 var client = new OpenAIClient(apiKeyCredential, clientOptions);
 var chatClient = client.GetChatClient("deepseek-chat");
 
-Console.WriteLine("Sending test request to Deepseek API...");
+await Console.Out.WriteLineAsync("Sending test request to Deepseek API...");
 
 var userMessage = new UserChatMessage("Hello, write a short greeting in Russian.");
 var response = await chatClient.CompleteChatAsync(
@@ -25,7 +25,7 @@ var response = await chatClient.CompleteChatAsync(
 );
 
 if (response.Value.FinishReason == ChatFinishReason.Stop) {
-    Console.WriteLine($"Response: {response.Value.Content[0].Text}");
+    await Console.Out.WriteLineAsync($"Response: {response.Value.Content[0].Text}");
 } else {
-    Console.WriteLine($"Request finished with reason: {response.Value.FinishReason}");
+    await Console.Out.WriteLineAsync($"Request finished with reason: {response.Value.FinishReason}");
 }
