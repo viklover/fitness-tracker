@@ -1,0 +1,112 @@
+# Top-most EditorConfig file
+root = true
+
+# C# files
+[*.cs]
+
+#### Coding Style ####
+
+# K&R Style: Opening braces on same line
+csharp_preserve_single_line_blocks = true
+csharp_preserve_single_line_statements = true
+
+# Braces placement (K&R style)
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+csharp_new_line_before_members_in_object_initializers = false
+csharp_new_line_before_members_in_anonymous_types = false
+csharp_new_line_between_query_expression_clauses = true
+
+# Indentation - 4 spaces (K&R typically uses 4 spaces)
+indent_size = 4
+indent_style = space
+tab_width = 4
+
+# Space preferences
+csharp_space_after_cast = false
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_around_declaration_statements = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_before_comma = false
+csharp_space_before_dot = false
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_empty_square_brackets = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_between_square_brackets = false
+
+# Wrapping
+csharp_prefer_braces = true:warning
+csharp_prefer_simple_default_expression = true:suggestion
+
+# Nullable context
+dotnet_diagnostic.IDE0090.severity = suggestion
+
+#### .NET Analyzers Configuration ####
+
+# Enable .NET analyzers
+dotnet_analyzer_diagnostic.category-Style.severity = warning
+dotnet_analyzer_diagnostic.category-CodeQuality.severity = warning
+dotnet_analyzer_diagnostic.category-Design.severity = warning
+dotnet_analyzer_diagnostic.category-Naming.severity = warning
+dotnet_analyzer_diagnostic.category-Performance.severity = warning
+dotnet_analyzer_diagnostic.category-Usage.severity = warning
+
+# Disable some StyleCop rules that conflict with K&R style
+dotnet_diagnostic.SA1500.severity = none  # Braces for multi-line statements should not share line
+dotnet_diagnostic.SA1503.severity = none  # Braces should not be omitted
+dotnet_diagnostic.SA1513.severity = none  # Closing brace should be followed by blank line
+dotnet_diagnostic.SA1516.severity = none  # Elements should be separated by blank line
+dotnet_diagnostic.SA1518.severity = none  # Code should not contain blank lines at end of file
+
+# Enforce K&R style rules
+dotnet_diagnostic.IDE0011.severity = error  # Add braces
+dotnet_diagnostic.IDE0055.severity = error  # Fix formatting
+
+#### File Organization ####
+
+# Use UTF-8 with BOM for C# files
+charset = utf-8-bom
+
+# End of line
+end_of_line = lf
+
+# Insert final newline
+insert_final_newline = true
+
+# Trim trailing whitespace
+trim_trailing_whitespace = true
+
+#### Naming Rules ####
+
+dotnet_naming_rule.interface_should_be_begins_with_i.severity = suggestion
+dotnet_naming_symbol.interface.applicable_kinds = interface
+dotnet_naming_symbol.interface.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbol.interface.required_modifiers =
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_style.interface_style.required_prefix = I
+
+dotnet_naming_rule.types_should_be_pascal_case.severity = suggestion
+dotnet_naming_symbol.types.applicable_kinds = class, struct, interface, enum, delegate
+dotnet_naming_symbol.types.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbol.types.required_modifiers =
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = suggestion
+dotnet_naming_symbol.non_field_members.applicable_kinds = property, event, method
+dotnet_naming_symbol.non_field_members.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbol.non_field_members.required_modifiers =
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
